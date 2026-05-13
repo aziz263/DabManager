@@ -1,0 +1,62 @@
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - DabManager</title>
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="texture"></div>
+    <aside class="rail">
+        <a class="brand" asp-controller="Home" asp-action="Index">
+            <span class="brand-mark">D</span>
+            <span>
+                <strong>DabManager</strong>
+                <small>admin / user roles</small>
+            </span>
+        </a>
+        <nav>
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <a asp-controller="Home" asp-action="Index">Dashboard</a>
+                <a asp-controller="Transactions" asp-action="Index">Transactions</a>
+                @if (User.IsInRole(AppRoles.Admin))
+                {
+                    <a asp-controller="Banks" asp-action="Index">Banks</a>
+                    <a asp-controller="Accounts" asp-action="Index">Accounts</a>
+                    <a asp-controller="Dabs" asp-action="Index">DABs</a>
+                }
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login">Connexion</a>
+                <a asp-controller="Account" asp-action="Register">Inscription</a>
+            }
+        </nav>
+        <div class="rail-note">
+            <span class="pulse"></span>
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <span>Connecte: <strong>@User.Identity?.Name</strong></span><br />
+                <small>Role: @(User.IsInRole(AppRoles.Admin) ? AppRoles.Admin : AppRoles.User)</small>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                    <button type="submit">Deconnexion</button>
+                </form>
+            }
+            else
+            {
+                <span>Connectez-vous pour acceder a l'application.</span>
+            }
+        </div>
+    </aside>
+
+    <main class="shell">
+        @RenderBody()
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,18 @@
+@model Bank
+@{
+    ViewData["Title"] = "Edit Bank";
+}
+
+<header class="page-head"><p class="eyebrow">Admin CRUD</p><h1>Modifier une banque</h1></header>
+<section class="table-card narrow">
+    <form asp-action="Edit" method="post" class="form-card">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+        <label asp-for="Code"></label><input asp-for="Code" /><span asp-validation-for="Code" class="validation"></span>
+        <label asp-for="Name"></label><input asp-for="Name" /><span asp-validation-for="Name" class="validation"></span>
+        <label asp-for="Email"></label><input asp-for="Email" /><span asp-validation-for="Email" class="validation"></span>
+        <label asp-for="Street"></label><input asp-for="Street" /><span asp-validation-for="Street" class="validation"></span>
+        <label asp-for="City"></label><input asp-for="City" /><span asp-validation-for="City" class="validation"></span>
+        <div class="actions"><button type="submit" class="button hot">Enregistrer</button><a class="button ghost" asp-action="Index">Annuler</a></div>
+    </form>
+</section>

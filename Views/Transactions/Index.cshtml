@@ -1,0 +1,53 @@
+@model IReadOnlyList<BankingTransaction>
+@{
+    ViewData["Title"] = "Transactions";
+    var isAdmin = User.IsInRole(AppRoles.Admin);
+}
+
+<header class="page-head with-action">
+    <div>
+        <p class="eyebrow">User search</p>
+        <h1>Operations ledger</h1>
+        <p>Consulter les transactions et rechercher par date, libelle, type ou numero de compte.</p>
+    </div>
+    @if (isAdmin)
+    {
+        <a class="button hot" asp-action="Create">Nouvelle transaction</a>
+    }
+</header>
+
+<section class="table-card search-card">
+    <form method="get" class="search-form">
+        <input name="q" value="@ViewData["q"]" placeholder="Libelle, type, compte..." />
+        <input name="from" type="date" value="@ViewData["from"]" />
+        <input name="to" type="date" value="@ViewData["to"]" />
+        <button class="button hot" type="submit">Rechercher</button>
+        <a class="button ghost" asp-action="Index">Reset</a>
+    </form>
+</section>
+
+<section class="table-card">
+    <table>
+        <thead><tr><th>Type</th><th>Label</th><th>Amount</th><th>Account</th><th>DAB</th><th>Date</th>@if (isAdmin){<th>Actions</th>}</tr></thead>
+        <tbody>
+        @foreach (var tx in Model)
+        {
+            <tr>
+                <td>@tx.Type</td>
+                <td>@tx.Label</td>
+                <td>@tx.Amount.ToString("0.000") TND</td>
+                <td>@tx.Account?.Number</td>
+                <td>@tx.Dab?.Code</td>
+                <td>@tx.CreatedAt.ToLocalTime().ToString("g")</td>
+                @if (isAdmin)
+                {
+                    <td class="table-actions">
+                        <a asp-action="Edit" asp-route-id="@tx.Id">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@tx.Id">Delete</a>
+                    </td>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

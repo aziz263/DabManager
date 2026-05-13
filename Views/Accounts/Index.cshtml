@@ -1,0 +1,30 @@
+@model IReadOnlyList<BankAccount>
+@{
+    ViewData["Title"] = "Accounts";
+}
+
+<header class="page-head with-action">
+    <div>
+        <p class="eyebrow">Admin CRUD</p>
+        <h1>Accounts and cards</h1>
+        <p>Ajouter, modifier, supprimer et consulter les comptes clients.</p>
+    </div>
+    <a class="button hot" asp-action="Create">Nouveau compte</a>
+</header>
+
+<section class="card-grid">
+@foreach (var account in Model)
+{
+    <article class="account-card">
+        <span>@account.Type</span>
+        <h2>@account.Owner</h2>
+        <p>@account.Number</p>
+        <strong>@account.Balance.ToString("0.000") TND</strong>
+        <small>@account.Bank?.Name · @account.Cards.Count active card(s)</small>
+        <div class="inline-actions">
+            <a asp-action="Edit" asp-route-id="@account.Id">Edit</a>
+            <a asp-action="Delete" asp-route-id="@account.Id">Delete</a>
+        </div>
+    </article>
+}
+</section>

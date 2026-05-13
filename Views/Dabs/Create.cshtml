@@ -1,0 +1,18 @@
+@model DabTerminal
+@{
+    ViewData["Title"] = "Create DAB";
+}
+
+<header class="page-head"><p class="eyebrow">Admin CRUD</p><h1>Ajouter un DAB</h1></header>
+<section class="table-card narrow">
+    <form asp-action="Create" method="post" class="form-card">
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+        <label asp-for="Code"></label><input asp-for="Code" /><span asp-validation-for="Code" class="validation"></span>
+        <label asp-for="Location"></label><input asp-for="Location" /><span asp-validation-for="Location" class="validation"></span>
+        <label asp-for="Status"></label>
+        <select asp-for="Status"><option>Online</option><option>Maintenance</option><option>Offline</option></select>
+        <span asp-validation-for="Status" class="validation"></span>
+        <label asp-for="CashLevel"></label><input asp-for="CashLevel" type="number" min="0" max="100" /><span asp-validation-for="CashLevel" class="validation"></span>
+        <div class="actions"><button type="submit" class="button hot">Enregistrer</button><a class="button ghost" asp-action="Index">Annuler</a></div>
+    </form>
+</section>

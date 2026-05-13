@@ -1,0 +1,35 @@
+@model IReadOnlyList<Bank>
+@{
+    ViewData["Title"] = "Banks";
+}
+
+<header class="page-head with-action">
+    <div>
+        <p class="eyebrow">Admin CRUD</p>
+        <h1>Bank registry</h1>
+        <p>Ajouter, modifier, supprimer et consulter les banques.</p>
+    </div>
+    <a class="button hot" asp-action="Create">Nouvelle banque</a>
+</header>
+
+<section class="table-card">
+    <table>
+        <thead><tr><th>Code</th><th>Name</th><th>Email</th><th>City</th><th>Accounts</th><th>Actions</th></tr></thead>
+        <tbody>
+        @foreach (var bank in Model)
+        {
+            <tr>
+                <td>@bank.Code</td>
+                <td>@bank.Name</td>
+                <td>@bank.Email</td>
+                <td>@bank.City</td>
+                <td>@bank.Accounts.Count</td>
+                <td class="table-actions">
+                    <a asp-action="Edit" asp-route-id="@bank.Id">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@bank.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

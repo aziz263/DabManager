@@ -1,0 +1,29 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Connexion";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<section class="auth-shell">
+    <article class="auth-card">
+        <p class="eyebrow">Authentification</p>
+        <h1>Connexion</h1>
+        <p>Connectez-vous avec un compte administrateur ou simple utilisateur.</p>
+
+        <form asp-action="Login" asp-route-returnUrl="@returnUrl" method="post" class="form-card">
+            <div asp-validation-summary="ModelOnly" class="validation"></div>
+            <label asp-for="Login"></label>
+            <input asp-for="Login" placeholder="Votre login" />
+            <span asp-validation-for="Login" class="validation"></span>
+
+            <label asp-for="Password"></label>
+            <input asp-for="Password" placeholder="Mot de passe" />
+            <span asp-validation-for="Password" class="validation"></span>
+
+            <label class="check-line"><input asp-for="RememberMe" /> <span>Se souvenir de moi</span></label>
+            <button class="button hot" type="submit">Se connecter</button>
+        </form>
+
+        <p class="auth-switch">Pas de compte? <a asp-action="Register">Faire l'inscription</a></p>
+    </article>
+</section>

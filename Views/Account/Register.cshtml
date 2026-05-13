@@ -1,0 +1,35 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Inscription";
+}
+
+<section class="auth-shell">
+    <article class="auth-card">
+        <p class="eyebrow">Compte simple user</p>
+        <h1>Inscription</h1>
+        <p>Les nouveaux comptes sont crees avec le role <strong>User</strong>. Le role <strong>Admin</strong> est reserve au compte administrateur.</p>
+
+        <form asp-action="Register" method="post" class="form-card">
+            <div asp-validation-summary="ModelOnly" class="validation"></div>
+            <label asp-for="FullName"></label>
+            <input asp-for="FullName" />
+            <span asp-validation-for="FullName" class="validation"></span>
+
+            <label asp-for="Login"></label>
+            <input asp-for="Login" />
+            <span asp-validation-for="Login" class="validation"></span>
+
+            <label asp-for="Password"></label>
+            <input asp-for="Password" />
+            <span asp-validation-for="Password" class="validation"></span>
+
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword" />
+            <span asp-validation-for="ConfirmPassword" class="validation"></span>
+
+            <button class="button hot" type="submit">Creer le compte</button>
+        </form>
+
+        <p class="auth-switch">Deja inscrit? <a asp-action="Login">Connexion</a></p>
+    </article>
+</section>

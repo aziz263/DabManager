@@ -1,0 +1,29 @@
+@model IReadOnlyList<DabTerminal>
+@{
+    ViewData["Title"] = "DABs";
+}
+
+<header class="page-head with-action">
+    <div>
+        <p class="eyebrow">Admin CRUD</p>
+        <h1>DAB terminal map</h1>
+        <p>Ajouter, modifier, supprimer et consulter les DAB.</p>
+    </div>
+    <a class="button hot" asp-action="Create">Nouveau DAB</a>
+</header>
+
+<section class="card-grid">
+@foreach (var dab in Model)
+{
+    <article class="dab-card">
+        <div class="cash-ring" style="--level:@dab.CashLevel"><span>@dab.CashLevel%</span></div>
+        <h2>@dab.Code</h2>
+        <p>@dab.Location</p>
+        <small>@dab.Status</small>
+        <div class="inline-actions">
+            <a asp-action="Edit" asp-route-id="@dab.Id">Edit</a>
+            <a asp-action="Delete" asp-route-id="@dab.Id">Delete</a>
+        </div>
+    </article>
+}
+</section>

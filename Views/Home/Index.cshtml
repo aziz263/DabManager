@@ -1,0 +1,99 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var averageCashLevel = Model.DabCount == 0 ? 0 : Model.TotalCashLevel / Model.DabCount;
+    var isAdmin = User.IsInRole(AppRoles.Admin);
+}
+
+<section class="hero admin-hero">
+    <div>
+        <p class="eyebrow">DAB banking operations</p>
+        <h1>Gestion des DAB avec authentification et roles.</h1>
+        <p class="hero-copy">Cette application separe les droits: l'administrateur gere les tables, le simple user consulte et recherche les transactions.</p>
+        <div class="actions">
+            <a class="button hot" asp-controller="Transactions" asp-action="Index">Consulter transactions</a>
+            @if (isAdmin)
+            {
+                <a class="button ghost" asp-controller="Accounts" asp-action="Index">CRUD comptes</a>
+                <a class="button ghost" asp-controller="Dabs" asp-action="Index">CRUD DAB</a>
+            }
+        </div>
+    </div>
+    <article class="summary-card">
+        <p class="eyebrow">Current balance</p>
+        <strong>@Model.TotalBalance.ToString("0.000") TND</strong>
+        <span>Total customer funds across active accounts</span>
+        <div class="summary-divider"></div>
+        <p class="eyebrow">Average DAB cash level</p>
+        <strong>@averageCashLevel%</strong>
+        <span>Average cash availability across terminals</span>
+    </article>
+</section>
+
+<section class="metric-grid">
+    <article class="metric"><span>Banks</span><strong>@Model.BankCount</strong><small>Registered bank profiles</small></article>
+    <article class="metric"><span>Accounts</span><strong>@Model.AccountCount</strong><small>Customer banking accounts</small></article>
+    <article class="metric"><span>DAB terminals</span><strong>@Model.DabCount</strong><small>Managed cash terminals</small></article>
+    <article class="metric"><span>Transactions</span><strong>@Model.TransactionCount</strong><small>Recorded operations</small></article>
+</section>
+
+<section class="split">
+    <article class="panel">
+        <div class="panel-title">
+            <p class="eyebrow">Quick access</p>
+            <h2>Management areas</h2>
+        </div>
+        <div class="service-list">
+            @if (isAdmin)
+            {
+                <a class="service-row action-row" asp-controller="Banks" asp-action="Index">
+                    <span class="dot"></span>
+                    <div>
+                        <strong>Bank registry</strong>
+                        <small>CRUD bank profiles, emails, cities and related accounts.</small>
+                    </div>
+                    <span class="row-link">Open</span>
+                </a>
+                <a class="service-row action-row" asp-controller="Accounts" asp-action="Index">
+                    <span class="dot"></span>
+                    <div>
+                        <strong>Accounts and cards</strong>
+                        <small>CRUD customers, account numbers, balances and active cards.</small>
+                    </div>
+                    <span class="row-link">Open</span>
+                </a>
+                <a class="service-row action-row" asp-controller="Dabs" asp-action="Index">
+                    <span class="dot"></span>
+                    <div>
+                        <strong>DAB terminal monitoring</strong>
+                        <small>CRUD locations, cash levels and terminal status.</small>
+                    </div>
+                    <span class="row-link">Open</span>
+                </a>
+            }
+            <a class="service-row action-row" asp-controller="Transactions" asp-action="Index">
+                <span class="dot"></span>
+                <div>
+                    <strong>Transaction ledger</strong>
+                    <small>Review withdrawals, transfers and search by date or label.</small>
+                </div>
+                <span class="row-link">Open</span>
+            </a>
+        </div>
+    </article>
+
+    <article class="panel ledger">
+        <div class="panel-title">
+            <p class="eyebrow">Latest flow</p>
+            <h2>Transactions ledger</h2>
+        </div>
+        @foreach (var tx in Model.LatestTransactions)
+        {
+            <div class="ledger-row">
+                <span>@tx.Type</span>
+                <strong>@tx.Amount.ToString("0.000") TND</strong>
+                <small>@tx.Account?.Number via @tx.Dab?.Code</small>
+            </div>
+        }
+    </article>
+</section>

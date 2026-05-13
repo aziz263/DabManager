@@ -1,0 +1,13 @@
+@model BankAccount
+@{
+    ViewData["Title"] = "Delete Account";
+}
+
+<header class="page-head"><p class="eyebrow">Admin CRUD</p><h1>Supprimer le compte</h1><p>Confirmer la suppression de @Model.Number.</p></header>
+<section class="table-card narrow">
+    <form asp-action="Delete" method="post" class="form-card">
+        <input type="hidden" asp-for="Id" />
+        <p><strong>@Model.Owner</strong> - @Model.Number - @Model.Balance.ToString("0.000") TND</p>
+        <div class="actions"><button type="submit" class="button danger">Supprimer</button><a class="button ghost" asp-action="Index">Annuler</a></div>
+    </form>
+</section>
